@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inscription</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="signup.css">
+    <link rel="icon" type="image/png" href="../images/artgate.png">
+</head>
+<body>
+
+    <div class="box">
+        <h1>Art Gate</h1>
+        <div class="logo">
+            <img src="../images/artgate.png" alt="artgate" width="90" height="90">
+        </div>
+        <div id="flash" class="flash" aria-live="polite" style="display:none;"></div>
+        <form method="POST" action="inscription.php" novalidate> 
+            <h2>créer un compte</h2>
+
+            <label class="sr-only" for="nom">Nom</label>
+            <input type="text" name="nom" id="nom" placeholder="Nom" autocomplete="family-name" required>
+
+            <label class="sr-only" for="prenom">Prénom</label>
+            <input type="text" name="prenom" id="prenom" placeholder="Prénom" autocomplete="given-name" required>
+
+            <label class="sr-only" for="email">E-mail</label>
+            <input type="email" name="email" id="email" placeholder="E-mail" autocomplete="email" required>
+
+            <label class="sr-only" for="password">Mot de passe</label>
+            <input type="password" name="mot_de_passe" id="password" placeholder="Mot de passe" autocomplete="new-password" minlength="6" required>
+
+            <input type="submit" value="S'inscrire">
+        </form>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const flash = document.getElementById('flash');
+        const error = params.get('error');
+        let msg = '';
+        if (error === 'missing') msg = "Veuillez remplir tous les champs.";
+        if (error === 'exists') msg = "Cet e-mail est déjà utilisé.";
+        if (error === 'server') msg = "Erreur serveur. Réessayez plus tard.";
+        if (msg) {
+            flash.textContent = msg;
+            flash.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

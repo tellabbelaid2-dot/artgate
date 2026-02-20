@@ -1,0 +1,125 @@
+
+.checkout-wrap{
+  padding-top: 90px;
+  width: min(980px, 92vw);
+  margin: 0 auto 60px;
+}
+
+.steps{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin: 18px 0 20px;
+}
+
+.step{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius: 12px;
+  background: rgba(193,193,193,0.35);
+  opacity: .7;
+}
+.step span{
+  width:26px;
+  height:26px;
+  border-radius: 50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(48, 41, 92, 0.85);
+  color:#fff;
+  font-weight:700;
+}
+.step.active{ opacity: 1; background: rgba(193,193,193,0.6); }
+
+.panel{
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.checkout-cart{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin: 10px 0 16px;
+}
+
+.checkout-item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+}
+.checkout-item img{
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.checkout-item .meta{ flex:1; min-width:0; }
+.checkout-item .meta h3{ margin:0; font-size: 16px; }
+.checkout-item .meta p{ margin:4px 0 0; opacity:.9; }
+
+.checkout-item .right{ text-align:right; }
+.checkout-item .right .qty{ font-weight:700; }
+
+.checkout-total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  margin-bottom: 14px;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  flex-wrap: wrap;
+}
+
+.btn{
+  border:0;
+  cursor:pointer;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.btn.primary{ background: rgba(48, 41, 92, 0.92); color:#fff; }
+.btn.secondary{ background: rgba(255,255,255,0.16); color:#fff; }
+.btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+.form{ display:grid; gap: 10px; margin: 10px 0 0; }
+.row{ display:grid; gap: 6px; }
+.row input, .row select{
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.08);
+  color:#fff;
+  outline:none;
+}
+.row label{ font-weight: 700; opacity:.92; }
+
+.confirm-text{ margin-top: 6px; opacity:.92; }
+
+.confirm-box{
+  margin: 14px 0 18px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  display:grid;
+  gap: 8px;
+}

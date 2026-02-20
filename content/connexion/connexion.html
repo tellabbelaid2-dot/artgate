@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connexion</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="connexion.css">
+    <link rel="icon" type="image/png" href="images/artgate.png">
+</head>
+<body>
+    <div class="box">
+        <h1>Art Gate</h1>
+        <div class="logo">
+            <img src="images/artgate.png" alt="artgate" width="90" height="90">
+        </div>
+        <div class="medias">
+            <a href="https://www.facebook.com/" target="_blank">
+                <img class="reseau" src="./images/facebook.png" alt="facebook">
+            </a>
+            <a href="https://twitter.com/i/flow/login?input_flow_data=%7B%22requested_variant%22%3A%22eyJsYW5nIjoiZnIifQ%3D%3D%22%7D" target="_blank">
+                <img class="reseau" src="./images/twitter.png" alt="twitter">
+            </a>
+            <a href="https://mail.google.com/mail/u/0/" target="_blank">
+                <img class="reseau" src="./images/gmail.png" alt="gmail">
+            </a>
+        </div>
+        <div id="flash" class="flash" aria-live="polite" style="display:none;"></div>
+        <form action="connexion.php" method="POST" novalidate>
+            <label class="sr-only" for="email">E-mail</label>
+            <input id="email" type="email" name="email" placeholder="E-mail" autocomplete="email" required>
+            <label class="sr-only" for="mot_de_passe">Mot de passe</label>
+            <input id="mot_de_passe" type="password" name="mot_de_passe" placeholder="Mot de passe" autocomplete="current-password" required>
+            <input type="submit" value="Se connecter">
+            <a href="#" class="forgotpassword">Mot de passe oublié ?</a>
+            <p class="separation">&nbsp; ou &nbsp;</p>
+            <div class="signup">
+                <a href="./inscription/signup.html" class="create">Créer un compte</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Affiche un message simple selon l'URL (?error=...)
+        const params = new URLSearchParams(window.location.search);
+        const flash = document.getElementById('flash');
+        const error = params.get('error');
+        const success = params.get('success');
+        let msg = '';
+        if (success === 'created') msg = "Compte créé ✅ Vous pouvez vous connecter.";
+        if (error === 'invalid') msg = "E-mail ou mot de passe incorrect.";
+        if (error === 'missing') msg = "Veuillez remplir tous les champs.";
+        if (msg) {
+            flash.textContent = msg;
+            flash.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
+
